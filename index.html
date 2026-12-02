@@ -107,6 +107,8 @@ a{color:inherit}
   background:linear-gradient(var(--tinta) 0 4px,transparent 4px calc(100% - 4px),var(--tinta) calc(100% - 4px)), var(--cinta);
   font:800 .82rem var(--txt);letter-spacing:.14em;color:var(--tinta);white-space:nowrap;box-shadow:0 3px 6px rgba(0,0,0,.18)}
 .cinta::before,.cinta::after{content:"";width:34px;height:100%;background:repeating-linear-gradient(-45deg,var(--tinta) 0 6px,var(--cinta) 6px 12px)}
+.plato.agotado .foto img{filter:grayscale(.8) opacity(.7)}
+.agregar:disabled{background:var(--gris);box-shadow:0 5px 0 #6b5444;cursor:not-allowed}
 .plato.secreto .foto img{filter:brightness(.85) contrast(1.1)}
 .plato.secreto .foto::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:400 5.5rem var(--disp);color:var(--mostaza);text-shadow:0 0 30px rgba(243,154,30,.8);animation:late 2.4s ease-in-out infinite}
 @keyframes late{50%{transform:scale(1.12);opacity:.75}}
@@ -315,101 +317,31 @@ footer small{position:relative;display:block;margin-top:6px;opacity:.6;font-size
 </dialog>
 <p class="sr" id="anuncio" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
 
+<script src="carta.js"></script>
 <script>
 /* ── la carta ── */
-const CARTA = [
-  { id: 'hamburguesas', foto: 'hamburguesa-doble', t: 'Hamburguesas', items: [
-    ['hamburguesa-simple', 'Hamburguesa simple', 'Mayonesa, tomate y lechuga.'],
-    ['hamburguesa-doble', 'Hamburguesa doble', 'Tomate, lechuga, huevo, queso y jamón.'],
-    ['hamburguesa-tropical', 'Hamburguesa tropical', 'Mayonesa, cheddar, aros de cebolla, panceta y morrón.'],
-    ['mistery-burger', 'Mistery Burger', '¿?¿?¿? Ingredientes secretos. Solo los valientes.', 'secreto'],
-  ]},
-  { id: 'pizzas', foto: 'pizza-muzzarella', t: 'Pizzas', items: [
-    ['pizza-completa', 'Pizza completa', 'Jamón y morrón.'],
-    ['pizza-muzzarella', 'Pizza de muzzarella', 'La clásica, con aceitunas.'],
-    ['pizza-pollo', 'Pizza de pollo', 'Pollo desmenuzado sobre muzza.'],
-    ['pizza-napolitana', 'Pizza napolitana', 'Tomate, ajo y perejil.'],
-    ['pizza-calabresa', 'Pizza de calabresa', 'Calabresa en rodajas sobre muzza.'],
-    ['pizza-jamon-huevo', 'Pizza de jamón y huevo', 'Jamón y huevo picado.'],
-    ['pizza-fugazzeta', 'Pizza fugazzeta', 'Rellena de queso y cebolla arriba.'],
-    ['pizza-tentacion', 'Pizza tentación', 'Tomate, jamón y huevo. La de la casa.', 'de la casa'],
-  ]},
-  { id: 'milanesas', foto: 'milanesa-napolitana', t: 'Milanesas al plato', items: [
-    ['milanesa-al-plato', 'Milanesa al plato', 'Con puré de papas, papas fritas o ensalada.'],
-    ['milanesa-napolitana', 'Milanesa napolitana', 'Salsa, jamón y muzzarella gratinada.'],
-    ['milanesa-fugazzeta', 'Milanesa fugazzeta', 'Muzzarella gratinada y cebolla.'],
-  ]},
-  { id: 'sandwiches', foto: 'sandwich-milanesa-completo', t: 'Sándwiches', items: [
-    ['sandwich-milanesa-simple', 'Sándwich de milanesa simple', 'Mayonesa, lechuga y tomate.'],
-    ['sandwich-milanesa-completo', 'Sándwich de milanesa completo', 'Mayonesa, lechuga, tomate, jamón, queso y huevo.'],
-    ['sandwich-milanesa-doble', 'Sándwich de milanesa doble', 'Doble mila, panceta, cebolla y cheddar.'],
-  ]},
-  { id: 'empanadas', foto: 'empanadas-carne', t: 'Empanadas', items: [
-    ['empanadas-jamon-queso', 'Empanadas de jamón y queso', 'Doraditas y con mucho queso.'],
-    ['empanadas-carne', 'Empanadas de carne', 'Carne cortada, huevo y verdeo.'],
-    ['empanadas-pollo', 'Empanadas de pollo', 'Pollo, morrón y cebolla.'],
-  ]},
-  { id: 'panchos', foto: 'super-pancho', t: 'Panchos', items: [
-    ['pancho-simple', 'Pancho simple', 'Salchicha, pan y aderezos.'],
-    ['pancho', 'Pancho', 'Con aderezos y papas pay.'],
-    ['super-pancho', 'Super Pancho', 'Bien largo y bien cargado.'],
-  ]},
-  { id: 'papas', foto: 'papas-gratinadas', t: 'Papas fritas crack', items: [
-    ['papas-simples', 'Papas fritas simples', 'Crocantes, con sal.'],
-    ['papas-gratinadas', 'Papas fritas gratinadas', 'Cheddar, muzza, panceta y verdeo.'],
-  ]},
-  { id: 'bebidas', foto: '../bebidas/coca-lata', t: 'Gaseosas', bebidas: true, items: [
-    ['../bebidas/coca-1l-vidrio', 'Coca-Cola 1 L', 'Botella de vidrio.'],
-    ['../bebidas/coca-15-vidrio', 'Coca-Cola 1,5 L', 'Botella de vidrio.'],
-    ['../bebidas/coca-lata', 'Coca-Cola lata', 'Bien fría.'],
-    ['../bebidas/paso-toros-lata', 'Paso de los Toros lata', 'Pomelo, bien fría.'],
-    ['../bebidas/pepsi-15', 'Pepsi 1,5 L', 'Botella de plástico.'],
-    ['../bebidas/manaos-225-cola', 'Manaos cola 2,25 L', 'Para toda la mesa.'],
-    ['../bebidas/manaos-225-naranja', 'Manaos naranja 2,25 L', 'Para toda la mesa.'],
-    ['../bebidas/manaos-600-cola', 'Manaos cola 600 ml', 'Individual.'],
-    ['../bebidas/manaos-600-naranja', 'Manaos naranja 600 ml', 'Individual.'],
-  ]},
-  { id: 'cervezas', foto: '../bebidas/brahma-lata', t: 'Cervezas', bebidas: true, items: [
-    ['../bebidas/brahma-1l', 'Brahma 1 L', 'Botella de vidrio.'],
-    ['../bebidas/quilmes-1l', 'Quilmes 1 L', 'Botella de vidrio.'],
-    ['../bebidas/brahma-lata', 'Brahma lata', 'Bien fría.'],
-    ['../bebidas/quilmes-lata', 'Quilmes lata', 'Bien fría.'],
-    ['../bebidas/corona-lata', 'Corona lata', 'Bien fría.'],
-    ['../bebidas/corona-chica', 'Corona botella chica', 'Porrón de vidrio.'],
-    ['../bebidas/stella-lata', 'Stella Artois lata', 'Bien fría.'],
-  ]},
-];
-const VER = '9';
-/* precios (en pesos). Lo que no está acá sigue con la cinta de "Muy pronto". */
-const PRECIOS = {
-  'Hamburguesa simple': 3500, 'Hamburguesa tropical': 6000, 'Hamburguesa doble': 8000, 'Mistery Burger': 10000,
-  'Pizza de muzzarella': 10000, 'Pizza tentación': 13000, 'Pizza completa': 11000, 'Pizza fugazzeta': 12000, 'Pizza de pollo': 13000,
-  'Pizza de jamón y huevo': 12000, 'Pizza de calabresa': 12000, 'Pizza napolitana': 11000,
-  'Empanadas de carne': 12000, 'Empanadas de jamón y queso': 12000,
-  'Sándwich de milanesa simple': 7500, 'Sándwich de milanesa completo': 9000, 'Sándwich de milanesa doble': 11000,
-  'Pancho simple': 2000, 'Super Pancho': 3000, 'Papas fritas simples': 4000, 'Papas fritas gratinadas': 5000,
-  'Milanesa al plato': 10000, 'Milanesa napolitana': 12000,
-  'Pepsi 1,5 L': 4000, 'Coca-Cola 1,5 L': 5000, 'Coca-Cola 1 L': 4000, 'Coca-Cola lata': 2500,
-  'Manaos cola 600 ml': 2000, 'Manaos naranja 600 ml': 2000, 'Paso de los Toros lata': 2000,
-  'Brahma 1 L': 5000, 'Quilmes 1 L': 5000, 'Brahma lata': 3000, 'Stella Artois lata': 4000,
-};
-const POR = { 'Empanadas de carne': 'la docena', 'Empanadas de jamón y queso': 'la docena' };
+/* la carta sale de carta.js (la edita el panel admin.html) */
+const DATOS = window.TENTACION || { version: '0', categorias: [] };
+const VER = DATOS.version;          // el panel lo cambia en cada guardado, así el navegador no muestra fotos viejas
+const CARTA = DATOS.categorias.map(c => ({ id: c.id, t: c.nombre, foto: c.foto, bebidas: c.bebidas, items: c.items.map(x => [x.foto, x.nombre, x.desc, x.etiqueta]) }));
+const PRECIOS = {}, POR = {}, AGOTADO = {};
+DATOS.categorias.forEach(c => c.items.forEach(x => { if (x.precio) PRECIOS[x.nombre] = x.precio; if (x.por) POR[x.nombre] = x.por; if (x.agotado) AGOTADO[x.nombre] = true; }));
 const pesos = n => '$ ' + n.toLocaleString('es-AR');          // subir este número cuando cambien las fotos, así el navegador no muestra las viejas
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cinta = '<span class="cinta" aria-hidden="true">MUY PRONTO · SE VIENE</span>';
-document.getElementById('chips').innerHTML = CARTA.map(g => `<a href="#${g.id}"><span class="ic"><img src="img/menu/${g.foto || g.items[0][0]}.webp?v=${VER}" alt="" width="60" height="60"></span><span>${esc(g.t)}</span></a>`).join('');
+document.getElementById('chips').innerHTML = CARTA.map(g => `<a href="#${g.id}"><span class="ic"><img src="${g.foto || g.items[0][0]}?v=${VER}" alt="" width="60" height="60"></span><span>${esc(g.t)}</span></a>`).join('');
 const ICONO_CARRO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.6 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6.2"/><circle cx="10" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>';
 document.getElementById('grupos').innerHTML = CARTA.map((g, gi) => `
   <section class="grupo${g.bebidas ? ' bebidas' : ''}" id="${g.id}">
     <h3>${esc(g.t)}</h3>
     <div class="grilla">${g.items.map(([img, n, ing, tag], ii) => `
-      <article class="plato aparece${tag === 'secreto' ? ' secreto' : ''}">
-        <div class="foto"><img src="img/menu/${img}.webp?v=${VER}" alt="${esc(n)}" loading="lazy" width="900" height="675">${tag ? `<span class="tag">${esc(tag === 'secreto' ? 'Secreta' : tag)}</span>` : ''}</div>
+      <article class="plato aparece${tag === 'secreto' ? ' secreto' : ''}${AGOTADO[n] ? ' agotado' : ''}">
+        <div class="foto"><img src="${img}?v=${VER}" alt="${esc(n)}" loading="lazy" width="900" height="675">${tag ? `<span class="tag">${esc(tag === 'secreto' ? 'Secreta' : tag)}</span>` : ''}</div>
         <h4>${esc(n)}</h4>
         <p class="ing">${esc(ing)}</p>
         ${PRECIOS[n] ? `<div class="precio con"><b>Precio${POR[n] ? ` · ${POR[n]}` : ''}</b><div class="monto"><strong>${pesos(PRECIOS[n])}</strong></div></div>`
           : `<div class="precio" aria-label="Precio: muy pronto se viene"><b>Precio</b><div class="monto"><i>$ 0.000</i>${cinta}</div></div>`}
-        <button class="agregar" type="button" data-g="${gi}" data-i="${ii}" aria-label="Agregar ${esc(n)} al carrito">${ICONO_CARRO}Agregar</button>
+        ${AGOTADO[n] ? '<button class="agregar" type="button" disabled>Sin stock</button>' : `<button class="agregar" type="button" data-g="${gi}" data-i="${ii}" aria-label="Agregar ${esc(n)} al carrito">${ICONO_CARRO}Agregar</button>`}
       </article>`).join('')}
     </div>
   </section>`).join('');
@@ -679,7 +611,7 @@ let cola = Promise.resolve();
 document.getElementById('grupos').addEventListener('click', e => {
   const bt = e.target.closest('.agregar'); if (!bt) return;
   const g = CARTA[+bt.dataset.g], [img, n, , tag] = g.items[+bt.dataset.i];
-  const src = `img/menu/${img}.webp?v=${VER}`, card = bt.closest('.plato');
+  const src = `${img}?v=${VER}`, card = bt.closest('.plato');
   anuncio.textContent = `${n} agregado a tu pedido`;
   bt.animate([{ transform: 'translateZ(26px) scale(1)' }, { transform: 'translateZ(26px) scale(.92)' }, { transform: 'translateZ(26px) scale(1)' }], { duration: 220 });
   cola = cola.then(() => pedir(card, tag === 'secreto' ? 'burger' : (EFECTO[g.id] || 'burger'), src, n)).catch(() => sumar(n, src));

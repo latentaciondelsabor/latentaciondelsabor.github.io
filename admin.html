@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel · La tentación del Sabor</title>
+<link rel="icon" href="img/logo-chico.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#F3DFC1;--papel:#FBF1E1;--arena:#EBCFA6;--naranja:#F39A1E;--mostaza:#F8B52C;--bermellon:#E2442A;--rojo:#B5301D;--tinta:#2B1910;--cafe:#6E3B1C;--gris:#8A6E57;--verde:#25A55A;
+  --disp:'Luckiest Guy','Arial Black',sans-serif;--txt:'Baloo 2',system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--crema);color:var(--tinta);font:500 16px/1.45 var(--txt);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--disp);font-weight:400;letter-spacing:.03em;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px 10px;font:400 1rem var(--disp);letter-spacing:.05em;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:translateY(2px)}
+.btn.lleno{background:var(--bermellon);color:#fff;box-shadow:0 4px 0 var(--rojo)}
+.btn.verde{background:var(--verde);color:#fff;box-shadow:0 4px 0 #17783f}
+.btn.borde{background:var(--papel);color:var(--tinta);box-shadow:0 4px 0 var(--arena)}
+.btn.chico{padding:8px 14px 6px;font-size:.85rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.input{width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--arena);background:#fff}
+.input:focus{outline:none;border-color:var(--naranja)}
+label.campo{display:grid;gap:4px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cafe)}
+
+/* entrada */
+.entrar{min-height:100svh;display:grid;place-items:center;padding:30px 16px}
+.caja{width:min(520px,100%);background:var(--papel);border-radius:26px;padding:28px;box-shadow:0 2px 0 var(--arena),0 24px 40px -24px rgba(110,59,28,.5)}
+.caja img{display:block;width:180px;margin:0 auto 6px}
+.caja h1{text-align:center;color:var(--bermellon);text-shadow:2px 3px 0 var(--tinta);font-size:2rem}
+.caja p.sub{text-align:center;color:var(--gris);margin:4px 0 18px}
+.modos{display:grid;gap:12px}
+.modo{border:2px solid var(--arena);border-radius:18px;padding:16px;background:#fff}
+.modo h3{font-size:1.15rem;color:var(--tinta)}
+.modo p{margin:4px 0 12px;color:var(--gris);font-size:.92rem}
+.modo form{display:grid;gap:10px}
+.recordar{display:flex;gap:8px;align-items:center;font-size:.9rem}
+details{font-size:.9rem;color:var(--gris)}
+details ol{padding-left:20px;margin:6px 0}
+.error{margin:8px 0 0;color:var(--rojo);font-weight:700}
+
+/* panel */
+.barra{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--crema) 90%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--arena)}
+.barra .wrap{display:flex;align-items:center;gap:12px;min-height:66px;flex-wrap:wrap;padding:8px 0}
+.barra img{height:44px}
+.barra .donde{font-size:.85rem;color:var(--gris);flex:1;min-width:160px}
+.estado{font-weight:800;font-size:.9rem}
+.estado.sucio{color:var(--bermellon)}
+.estado.ok{color:var(--verde)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:2px solid var(--arena);background:var(--papel);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;color:var(--cafe)}
+.tabs button[aria-pressed="true"]{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.cab-cat{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:18px 0 12px}
+.cab-cat label{flex:1;min-width:220px}
+.lista{display:grid;gap:14px;padding-bottom:120px}
+.item{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--papel);border-radius:20px;padding:14px;box-shadow:0 2px 0 var(--arena),0 14px 24px -18px rgba(110,59,28,.5)}
+.item.agotado{opacity:.7}
+.item .foto{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--crema);cursor:pointer}
+.item .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.item .foto span{position:absolute;left:6px;right:6px;bottom:6px;text-align:center;background:rgba(43,25,16,.8);color:#fff;font-size:.75rem;font-weight:800;border-radius:999px;padding:3px 6px}
+.item .campos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.item .campos .ancho{grid-column:1/-1}
+.item .acciones{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.switch{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;cursor:pointer;margin-right:auto}
+.switch input{width:20px;height:20px;accent-color:var(--bermellon)}
+.flotante{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--tinta);padding:12px 0}
+.flotante .wrap{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.flotante .msg{color:var(--crema);margin-right:auto;font-size:.95rem}
+.aviso{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);z-index:40;background:var(--tinta);color:var(--mostaza);padding:12px 18px;border-radius:14px;font-weight:800;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.aviso.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:640px){.flotante{padding:10px 0}.flotante .wrap{gap:8px;flex-wrap:nowrap}.flotante .msg{font-size:.78rem;line-height:1.25}.flotante .btn{padding:9px 12px 7px;font-size:.8rem}#b-deshacer{display:none}.item{grid-template-columns:1fr}.item .campos{grid-template-columns:1fr 1fr}.item .campos .nombre{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<!-- ── entrada ── -->
+<section class="entrar" id="entrar">
+  <div class="caja">
+    <img src="img/logo.png" alt="La tentación del Sabor">
+    <h1>Panel de la carta</h1>
+    <p class="sub">Cargá productos, precios y fotos. Al guardar, la página se actualiza sola.</p>
+    <div class="modos">
+      <div class="modo">
+        <h3>Entrar con GitHub</h3>
+        <p>Para usar desde cualquier celu o compu. Necesita la clave de acceso de la cuenta.</p>
+        <form id="f-github">
+          <label class="campo">Usuario<input class="input" id="l-owner" value="latentaciondelsabor" autocapitalize="off" spellcheck="false" required></label>
+          <label class="campo">Repositorio<input class="input" id="l-repo" value="latentaciondelsabor.github.io" autocapitalize="off" spellcheck="false" required></label>
+          <label class="campo">Clave de acceso<input class="input" id="l-token" type="password" autocomplete="current-password" spellcheck="false" placeholder="github_pat_…" required></label>
+          <label class="recordar"><input type="checkbox" id="l-recordar" checked> Recordar en este dispositivo</label>
+          <button class="btn lleno" type="submit">Entrar</button>
+          <p class="error" id="l-error" hidden></p>
+          <details>
+            <summary>¿Cómo creo la clave?</summary>
+            <ol>
+              <li>Con la cuenta <b>latentaciondelsabor</b> iniciada, entrá a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+              <li>Poné un nombre (ej: "Panel carta") y una fecha de vencimiento.</li>
+              <li>En <b>Repository access</b> elegí <i>Only select repositories</i> → <b>latentaciondelsabor.github.io</b>.</li>
+              <li>En <b>Permissions → Contents</b> elegí <b>Read and write</b>.</li>
+              <li>Tocá <b>Generate token</b>, copiá la clave y pegala acá. GitHub la muestra una sola vez.</li>
+            </ol>
+          </details>
+        </form>
+      </div>
+      <div class="modo">
+        <h3>Carpeta de esta compu</h3>
+        <p>Guarda directo en la carpeta <b>tentacion-del-sabor</b>. No hace falta clave. Funciona en Chrome o Edge.</p>
+        <button class="btn borde" type="button" id="b-local">Elegir carpeta</button>
+      </div>
+      <div class="modo">
+        <h3>Modo prueba</h3>
+        <p>Para mirar cómo funciona. No guarda nada.</p>
+        <button class="btn borde" type="button" id="b-demo">Probar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── panel ── -->
+<div id="panel" hidden>
+  <header class="barra">
+    <div class="wrap">
+      <img src="img/logo-chico.png" alt="">
+      <div class="donde"><b>Panel de la carta</b><br><span id="donde"></span></div>
+      <span class="estado ok" id="estado">Todo guardado</span>
+      <a class="btn borde chico" href="./" target="_blank" rel="noopener">Ver página</a>
+      <button class="btn borde chico" type="button" id="b-salir">Salir</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="tabs" id="tabs" aria-label="Categorías"></nav>
+    <div class="cab-cat">
+      <label class="campo">Nombre de la categoría<input class="input" id="cat-nombre"></label>
+      <button class="btn lleno" type="button" id="b-agregar">+ Agregar producto</button>
+    </div>
+    <div class="lista" id="lista"></div>
+  </main>
+  <div class="flotante">
+    <div class="wrap">
+      <span class="msg" id="msg">Los cambios se publican cuando tocás Guardar.</span>
+      <button class="btn borde chico" type="button" id="b-deshacer" disabled>Descartar cambios</button>
+      <button class="btn verde" type="button" id="b-guardar" disabled>Guardar y publicar</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="archivo" accept="image/*" hidden>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }, del: k => { try { localStorage.removeItem(k); } catch {} } };
+let avisoT = 0;
+const aviso = t => { const a = $('aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove('on'), 3200); };
+const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'producto';
+const ETIQUETAS = [['', 'Sin etiqueta'], ['de la casa', 'De la casa'], ['nuevo', 'Nuevo'], ['promo', 'Promo'], ['secreto', 'Secreta']];
+
+// estado
+const S = { modo: null, owner: '', repo: '', rama: 'main', token: '', dir: null, datos: null, original: '', fotos: {}, cat: 0 };
+
+/* ── leer y escribir carta.js ── */
+const leerCarta = txt => {
+  const i = txt.indexOf('{'), j = txt.lastIndexOf('}');
+  return JSON.parse(txt.slice(i, j + 1));
+};
+const escribirCarta = d => '/* Carta de La tentación del Sabor. La edita el panel (admin.html): conviene cambiarla desde ahí. */\nwindow.TENTACION = ' + JSON.stringify(d, null, 1) + ';\n';
+
+/* ── GitHub ── */
+const gh = async (ruta, opciones = {}) => {
+  const r = await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}${ruta}`, {
+    ...opciones, headers: { Authorization: `Bearer ${S.token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opciones.body ? { 'Content-Type': 'application/json' } : {}) }
+  });
+  if (!r.ok) { const e = new Error('GitHub ' + r.status); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+};
+const mensajeError = e => e.status === 401 ? 'La clave no es válida o se venció. Creá una nueva y volvé a entrar.'
+  : e.status === 403 ? 'La clave no tiene permiso para guardar. Revisá que tenga "Contents: Read and write".'
+  : e.status === 404 ? 'No encuentro el repositorio. Revisá el usuario, el nombre y que la clave tenga acceso a ese repositorio.'
+  : e.status === 409 || e.status === 422 ? 'Alguien guardó cambios recién. Recargá el panel y volvé a intentar.'
+  : 'No se pudo conectar. Revisá internet y volvé a intentar.';
+const b64deTexto = t => btoa(unescape(encodeURIComponent(t)));
+const textoDeB64 = b => decodeURIComponent(escape(atob(b.replace(/\n/g, ''))));
+
+async function cargar() {
+  let txt;
+  if (S.modo === 'github') {
+    const r = await gh(`/contents/carta.js?ref=${S.rama}&t=${Date.now()}`);
+    txt = textoDeB64(r.content);
+  } else if (S.modo === 'local') {
+    txt = await (await (await S.dir.getFileHandle('carta.js')).getFile()).text();
+  } else {
+    txt = await (await fetch('carta.js', { cache: 'no-store' })).text();
+  }
+  S.datos = leerCarta(txt); S.original = JSON.stringify(S.datos); S.fotos = {};
+}
+
+async function guardar() {
+  const d = structuredClone(S.datos);
+  d.version = Date.now().toString(36);
+  const archivos = [{ ruta: 'carta.js', texto: escribirCarta(d) }];
+  for (const [ruta, b64] of Object.entries(S.fotos)) archivos.push({ ruta, b64 });
+  if (S.modo === 'demo') { await new Promise(r => setTimeout(r, 700)); return 'Modo prueba: así se guardaría. No cambió nada.'; }
+  if (S.modo === 'local') {
+    for (const a of archivos) {
+      let dir = S.dir; const partes = a.ruta.split('/'); const nombre = partes.pop();
+      for (const p of partes) dir = await dir.getDirectoryHandle(p, { create: true });
+      const w = await (await dir.getFileHandle(nombre, { create: true })).createWritable();
+      await w.write(a.texto ?? Uint8Array.from(atob(a.b64), c => c.charCodeAt(0))); await w.close();
+    }
+    S.datos.version = d.version;
+    return 'Guardado en la carpeta. Falta subir los cambios a GitHub para que se vean en internet.';
+  }
+  // GitHub: un solo commit con todo (carta + fotos nuevas)
+  const ref = await gh(`/git/ref/heads/${S.rama}`);
+  const commit = await gh(`/git/commits/${ref.object.sha}`);
+  const arbol = [];
+  for (const a of archivos) {
+    const blob = await gh('/git/blobs', { method: 'POST', body: JSON.stringify(a.texto != null ? { content: b64deTexto(a.texto), encoding: 'base64' } : { content: a.b64, encoding: 'base64' }) });
+    arbol.push({ path: a.ruta, mode: '100644', type: 'blob', sha: blob.sha });
+  }
+  const tree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: commit.tree.sha, tree: arbol }) });
+  const nuevo = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'Carta actualizada desde el panel', tree: tree.sha, parents: [ref.object.sha] }) });
+  await gh(`/git/refs/heads/${S.rama}`, { method: 'PATCH', body: JSON.stringify({ sha: nuevo.sha }) });
+  S.datos.version = d.version;
+  return '¡Publicado! La página se actualiza en uno o dos minutos.';
+}
+
+/* ── fotos: se achican y recortan a 4:3 en el navegador ── */
+const prepararFoto = archivo => new Promise((ok, mal) => {
+  const img = new Image(); const url = URL.createObjectURL(archivo);
+  img.onload = () => {
+    const W = 900, H = 675, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const k = Math.max(W / img.width, H / img.height), w = img.width * k, h = img.height * k;
+    const g = c.getContext('2d'); g.fillStyle = '#F3DFC1'; g.fillRect(0, 0, W, H);
+    g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); URL.revokeObjectURL(url);
+    let data = c.toDataURL('image/webp', .85);
+    if (!data.startsWith('data:image/webp')) data = c.toDataURL('image/jpeg', .88);
+    ok(data);
+  };
+  img.onerror = () => mal(new Error('No se pudo leer la imagen'));
+  img.src = url;
+});
+
+/* ── pintar ── */
+const sucio = () => JSON.stringify(S.datos) !== S.original || Object.keys(S.fotos).length > 0;
+const marcar = () => {
+  const s = sucio();
+  $('estado').textContent = s ? 'Cambios sin guardar' : 'Todo guardado';
+  $('estado').className = 'estado ' + (s ? 'sucio' : 'ok');
+  $('b-guardar').disabled = !s; $('b-deshacer').disabled = !s;
+};
+const srcFoto = ruta => S.fotos[ruta] ? 'data:image/webp;base64,' + S.fotos[ruta] : `${ruta}?v=${S.datos.version}`;
+
+function pintarTabs() {
+  $('tabs').innerHTML = S.datos.categorias.map((c, i) => `<button type="button" data-c="${i}" aria-pressed="${i === S.cat}">${esc(c.nombre)} (${c.items.length})</button>`).join('');
+}
+function pintarLista() {
+  const c = S.datos.categorias[S.cat];
+  $('cat-nombre').value = c.nombre;
+  $('lista').innerHTML = c.items.map((x, i) => `
+    <article class="item${x.agotado ? ' agotado' : ''}" data-i="${i}">
+      <div class="foto" data-foto="${i}" title="Cambiar foto"><img src="${esc(srcFoto(x.foto))}" alt=""><span>Cambiar foto</span></div>
+      <div class="campos">
+        <label class="campo nombre">Nombre<input class="input" data-k="nombre" value="${esc(x.nombre)}"></label>
+        <label class="campo">Precio ($)<input class="input" data-k="precio" type="number" min="0" step="100" inputmode="numeric" value="${x.precio || ''}" placeholder="Muy pronto"></label>
+        <label class="campo">Precio por<input class="input" data-k="por" value="${esc(x.por)}" placeholder="ej: la docena"></label>
+        <label class="campo ancho">Descripción<input class="input" data-k="desc" value="${esc(x.desc)}"></label>
+        <label class="campo">Etiqueta<select class="input" data-k="etiqueta">${ETIQUETAS.map(([v, t]) => `<option value="${esc(v)}"${v === x.etiqueta ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        <div class="acciones">
+          <label class="switch"><input type="checkbox" data-k="agotado"${x.agotado ? ' checked' : ''}> Sin stock</label>
+          <button class="btn borde chico" type="button" data-mover="-1"${i === 0 ? ' disabled' : ''}>↑</button>
+          <button class="btn borde chico" type="button" data-mover="1"${i === c.items.length - 1 ? ' disabled' : ''}>↓</button>
+          <button class="btn borde chico" type="button" data-borrar>Borrar</button>
+        </div>
+      </div>
+    </article>`).join('') || '<p>No hay productos en esta categoría.</p>';
+  marcar();
+}
+const pintar = () => { pintarTabs(); pintarLista(); };
+
+/* ── eventos del panel ── */
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; S.cat = +b.dataset.c; pintar(); scrollTo({ top: 0, behavior: 'smooth' }); });
+$('cat-nombre').addEventListener('input', e => { S.datos.categorias[S.cat].nombre = e.target.value; pintarTabs(); marcar(); });
+$('lista').addEventListener('input', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  const x = S.datos.categorias[S.cat].items[+e.target.closest('.item').dataset.i];
+  x[k] = k === 'precio' ? Math.max(0, Math.round(+e.target.value || 0)) : k === 'agotado' ? e.target.checked : e.target.value;
+  if (k === 'agotado') e.target.closest('.item').classList.toggle('agotado', e.target.checked);
+  marcar();
+});
+$('lista').addEventListener('change', e => { if (e.target.dataset.k === 'nombre') pintarTabs(); });
+let fotoDe = -1;
+$('lista').addEventListener('click', e => {
+  const items = S.datos.categorias[S.cat].items;
+  const f = e.target.closest('[data-foto]'); if (f) { fotoDe = +f.dataset.foto; $('archivo').value = ''; $('archivo').click(); return; }
+  const card = e.target.closest('.item'); if (!card) return; const i = +card.dataset.i;
+  const m = e.target.closest('[data-mover]');
+  if (m) { const j = i + +m.dataset.mover; [items[i], items[j]] = [items[j], items[i]]; pintarLista(); return; }
+  if (e.target.closest('[data-borrar]') && confirm(`¿Borrar "${items[i].nombre}" de la carta?`)) { items.splice(i, 1); pintar(); }
+});
+$('archivo').addEventListener('change', async () => {
+  const a = $('archivo').files[0]; if (!a || fotoDe < 0) return;
+  try {
+    const data = await prepararFoto(a);
+    const x = S.datos.categorias[S.cat].items[fotoDe];
+    const ext = data.startsWith('data:image/webp') ? 'webp' : 'jpg';
+    const ruta = `img/menu/${slug(x.nombre)}-${Date.now().toString(36)}.${ext}`;
+    S.fotos[ruta] = data.split(',')[1]; x.foto = ruta;
+    pintarLista(); aviso('Foto lista. Tocá "Guardar y publicar" para subirla.');
+  } catch (e) { aviso(e.message); }
+});
+$('b-agregar').addEventListener('click', () => {
+  const c = S.datos.categorias[S.cat];
+  c.items.push({ nombre: 'Producto nuevo', desc: '', foto: c.foto, precio: 0, por: '', etiqueta: '', agotado: false });
+  pintar(); const ult = $('lista').lastElementChild; ult?.scrollIntoView({ behavior: 'smooth', block: 'center' }); ult?.querySelector('[data-k="nombre"]')?.select();
+});
+$('b-deshacer').addEventListener('click', () => { if (!confirm('¿Descartar todos los cambios sin guardar?')) return; S.datos = JSON.parse(S.original); S.fotos = {}; S.cat = Math.min(S.cat, S.datos.categorias.length - 1); pintar(); });
+$('b-guardar').addEventListener('click', async () => {
+  const b = $('b-guardar'); b.disabled = true; b.textContent = 'Guardando…'; $('msg').textContent = 'Guardando…';
+  try { const m = await guardar(); S.original = JSON.stringify(S.datos); S.fotos = {}; $('msg').textContent = m; aviso(m); pintarLista(); }
+  catch (e) { const m = S.modo === 'github' ? mensajeError(e) : 'No se pudo guardar: ' + e.message; $('msg').textContent = m; aviso(m); marcar(); }
+  b.textContent = 'Guardar y publicar';
+});
+addEventListener('beforeunload', e => { if (S.datos && sucio()) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ── entrar ── */
+const abrirPanel = async donde => {
+  await cargar();
+  $('donde').textContent = donde; $('entrar').hidden = true; $('panel').hidden = false; pintar();
+};
+$('f-github').addEventListener('submit', async e => {
+  e.preventDefault(); $('l-error').hidden = true;
+  S.modo = 'github'; S.owner = $('l-owner').value.trim(); S.repo = $('l-repo').value.trim(); S.token = $('l-token').value.trim();
+  try {
+    await abrirPanel(`Guardando en GitHub · ${S.owner}/${S.repo}`);
+    if ($('l-recordar').checked) LS.set('tentacion.clave', JSON.stringify({ owner: S.owner, repo: S.repo, token: S.token })); else LS.del('tentacion.clave');
+  } catch (err) { $('l-error').textContent = mensajeError(err); $('l-error').hidden = false; S.modo = null; }
+});
+$('b-local').addEventListener('click', async () => {
+  if (!window.showDirectoryPicker) { aviso('Tu navegador no deja elegir carpetas. Usá Chrome o Edge en la compu.'); return; }
+  try { S.dir = await showDirectoryPicker({ mode: 'readwrite' }); S.modo = 'local'; await abrirPanel(`Guardando en la carpeta ${S.dir.name}`); }
+  catch (err) { if (err.name !== 'AbortError') aviso('En esa carpeta no está carta.js. Elegí la carpeta tentacion-del-sabor.'); }
+});
+$('b-demo').addEventListener('click', async () => { S.modo = 'demo'; await abrirPanel('Modo prueba: no se guarda nada'); });
+$('b-salir').addEventListener('click', () => {
+  if (sucio() && !confirm('Tenés cambios sin guardar. ¿Salir igual?')) return;
+  if (S.modo === 'github' && confirm('¿Olvidar la clave en este dispositivo?')) LS.del('tentacion.clave');
+  location.reload();
+});
+// clave recordada
+try {
+  const r = JSON.parse(LS.get('tentacion.clave') || 'null');
+  if (r?.token) { $('l-owner').value = r.owner; $('l-repo').value = r.repo; $('l-token').value = r.token; }
+} catch {}
+if (new URLSearchParams(location.search).has('demo')) $('b-demo').click();
+})();
+</script>
+</body>
+</html>
