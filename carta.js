@@ -1,6 +1,6 @@
 /* Carta de La tentación del Sabor. La edita el panel (admin.html): conviene cambiarla desde ahí. */
 window.TENTACION = {
- "version": "mxdyu9ce",
+ "version": "mxe28jtb",
  "categorias": [
   {
    "id": "hamburguesas",
@@ -101,7 +101,7 @@ window.TENTACION = {
      "nombre": "Pizza de jamón y huevo",
      "desc": "Jamón y huevo picado.",
      "foto": "img/menu/pizza-jamon-huevo.webp",
-     "precio": 145000,
+     "precio": 14500,
      "por": "",
      "etiqueta": "",
      "agotado": false
