@@ -1,6 +1,6 @@
 /* Carta de La tentación del Sabor. La edita el panel (admin.html): conviene cambiarla desde ahí. */
 window.TENTACION = {
- "version": "10",
+ "version": "mxdyu9ce",
  "categorias": [
   {
    "id": "hamburguesas",
@@ -10,9 +10,9 @@ window.TENTACION = {
    "items": [
     {
      "nombre": "Hamburguesa simple",
-     "desc": "Mayonesa, tomate y lechuga.",
+     "desc": "Mayonesa, tomate y lechuga, queso.",
      "foto": "img/menu/hamburguesa-simple.webp",
-     "precio": 3500,
+     "precio": 4000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -56,7 +56,7 @@ window.TENTACION = {
      "nombre": "Pizza completa",
      "desc": "Jamón y morrón.",
      "foto": "img/menu/pizza-completa.webp",
-     "precio": 11000,
+     "precio": 13000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -65,7 +65,7 @@ window.TENTACION = {
      "nombre": "Pizza de muzzarella",
      "desc": "La clásica, con aceitunas.",
      "foto": "img/menu/pizza-muzzarella.webp",
-     "precio": 10000,
+     "precio": 11000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -74,7 +74,7 @@ window.TENTACION = {
      "nombre": "Pizza de pollo",
      "desc": "Pollo desmenuzado sobre muzza.",
      "foto": "img/menu/pizza-pollo.webp",
-     "precio": 13000,
+     "precio": 14000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -83,7 +83,7 @@ window.TENTACION = {
      "nombre": "Pizza napolitana",
      "desc": "Tomate, ajo y perejil.",
      "foto": "img/menu/pizza-napolitana.webp",
-     "precio": 11000,
+     "precio": 12500,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -92,7 +92,7 @@ window.TENTACION = {
      "nombre": "Pizza de calabresa",
      "desc": "Calabresa en rodajas sobre muzza.",
      "foto": "img/menu/pizza-calabresa.webp",
-     "precio": 12000,
+     "precio": 14000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -101,7 +101,7 @@ window.TENTACION = {
      "nombre": "Pizza de jamón y huevo",
      "desc": "Jamón y huevo picado.",
      "foto": "img/menu/pizza-jamon-huevo.webp",
-     "precio": 12000,
+     "precio": 145000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -110,7 +110,7 @@ window.TENTACION = {
      "nombre": "Pizza fugazzeta",
      "desc": "Rellena de queso y cebolla arriba.",
      "foto": "img/menu/pizza-fugazzeta.webp",
-     "precio": 12000,
+     "precio": 13500,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -119,7 +119,7 @@ window.TENTACION = {
      "nombre": "Pizza tentación",
      "desc": "Tomate, jamón y huevo. La de la casa.",
      "foto": "img/menu/pizza-tentacion.webp",
-     "precio": 13000,
+     "precio": 15000,
      "por": "",
      "etiqueta": "de la casa",
      "agotado": false
@@ -136,7 +136,7 @@ window.TENTACION = {
      "nombre": "Milanesa al plato",
      "desc": "Con puré de papas, papas fritas o ensalada.",
      "foto": "img/menu/milanesa-al-plato.webp",
-     "precio": 10000,
+     "precio": 11000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -145,7 +145,7 @@ window.TENTACION = {
      "nombre": "Milanesa napolitana",
      "desc": "Salsa, jamón y muzzarella gratinada.",
      "foto": "img/menu/milanesa-napolitana.webp",
-     "precio": 12000,
+     "precio": 13000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -154,7 +154,7 @@ window.TENTACION = {
      "nombre": "Milanesa fugazzeta",
      "desc": "Muzzarella gratinada y cebolla.",
      "foto": "img/menu/milanesa-fugazzeta.webp",
-     "precio": 0,
+     "precio": 13500,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -171,7 +171,7 @@ window.TENTACION = {
      "nombre": "Sándwich de milanesa simple",
      "desc": "Mayonesa, lechuga y tomate.",
      "foto": "img/menu/sandwich-milanesa-simple.webp",
-     "precio": 7500,
+     "precio": 8000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -180,7 +180,7 @@ window.TENTACION = {
      "nombre": "Sándwich de milanesa completo",
      "desc": "Mayonesa, lechuga, tomate, jamón, queso y huevo.",
      "foto": "img/menu/sandwich-milanesa-completo.webp",
-     "precio": 9000,
+     "precio": 9500,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -189,7 +189,7 @@ window.TENTACION = {
      "nombre": "Sándwich de milanesa doble",
      "desc": "Doble mila, panceta, cebolla y cheddar.",
      "foto": "img/menu/sandwich-milanesa-doble.webp",
-     "precio": 11000,
+     "precio": 12000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -224,7 +224,7 @@ window.TENTACION = {
      "nombre": "Empanadas de pollo",
      "desc": "Pollo, morrón y cebolla.",
      "foto": "img/menu/empanadas-pollo.webp",
-     "precio": 0,
+     "precio": 12000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -242,15 +242,6 @@ window.TENTACION = {
      "desc": "Salchicha, pan y aderezos.",
      "foto": "img/menu/pancho-simple.webp",
      "precio": 2000,
-     "por": "",
-     "etiqueta": "",
-     "agotado": false
-    },
-    {
-     "nombre": "Pancho",
-     "desc": "Con aderezos y papas pay.",
-     "foto": "img/menu/pancho.webp",
-     "precio": 0,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -347,7 +338,7 @@ window.TENTACION = {
      "nombre": "Manaos cola 2,25 L",
      "desc": "Para toda la mesa.",
      "foto": "img/bebidas/manaos-225-cola.webp",
-     "precio": 0,
+     "precio": 3000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -356,7 +347,7 @@ window.TENTACION = {
      "nombre": "Manaos naranja 2,25 L",
      "desc": "Para toda la mesa.",
      "foto": "img/bebidas/manaos-225-naranja.webp",
-     "precio": 0,
+     "precio": 3000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -418,25 +409,7 @@ window.TENTACION = {
      "nombre": "Quilmes lata",
      "desc": "Bien fría.",
      "foto": "img/bebidas/quilmes-lata.webp",
-     "precio": 0,
-     "por": "",
-     "etiqueta": "",
-     "agotado": false
-    },
-    {
-     "nombre": "Corona lata",
-     "desc": "Bien fría.",
-     "foto": "img/bebidas/corona-lata.webp",
-     "precio": 0,
-     "por": "",
-     "etiqueta": "",
-     "agotado": false
-    },
-    {
-     "nombre": "Corona botella chica",
-     "desc": "Porrón de vidrio.",
-     "foto": "img/bebidas/corona-chica.webp",
-     "precio": 0,
+     "precio": 3000,
      "por": "",
      "etiqueta": "",
      "agotado": false
