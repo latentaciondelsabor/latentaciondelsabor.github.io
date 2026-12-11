@@ -1,6 +1,6 @@
 /* Carta de La tentación del Sabor. La edita el panel (admin.html): conviene cambiarla desde ahí. */
 window.TENTACION = {
- "version": "mxe28jtb",
+ "version": "mxiff2b6",
  "categorias": [
   {
    "id": "hamburguesas",
@@ -28,7 +28,7 @@ window.TENTACION = {
     },
     {
      "nombre": "Hamburguesa tropical",
-     "desc": "Mayonesa, cheddar, aros de cebolla, panceta y morrón.",
+     "desc": "Mayonesa, cheddar, aros de cebolla, jamón y morrón.",
      "foto": "img/menu/hamburguesa-tropical.webp",
      "precio": 6000,
      "por": "",
