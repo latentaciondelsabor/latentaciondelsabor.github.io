@@ -1,6 +1,6 @@
 /* Carta de La tentación del Sabor. La edita el panel (admin.html): conviene cambiarla desde ahí. */
 window.TENTACION = {
- "version": "mxiff2b6",
+ "version": "mxifp8wi",
  "categorias": [
   {
    "id": "hamburguesas",
@@ -30,7 +30,7 @@ window.TENTACION = {
      "nombre": "Hamburguesa tropical",
      "desc": "Mayonesa, cheddar, aros de cebolla, jamón y morrón.",
      "foto": "img/menu/hamburguesa-tropical.webp",
-     "precio": 6000,
+     "precio": 6500,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -171,7 +171,7 @@ window.TENTACION = {
      "nombre": "Sándwich de milanesa simple",
      "desc": "Mayonesa, lechuga y tomate.",
      "foto": "img/menu/sandwich-milanesa-simple.webp",
-     "precio": 8000,
+     "precio": 8500,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -180,7 +180,7 @@ window.TENTACION = {
      "nombre": "Sándwich de milanesa completo",
      "desc": "Mayonesa, lechuga, tomate, jamón, queso y huevo.",
      "foto": "img/menu/sandwich-milanesa-completo.webp",
-     "precio": 9500,
+     "precio": 11000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -189,7 +189,7 @@ window.TENTACION = {
      "nombre": "Sándwich de milanesa doble",
      "desc": "Doble mila, panceta, cebolla y cheddar.",
      "foto": "img/menu/sandwich-milanesa-doble.webp",
-     "precio": 12000,
+     "precio": 14000,
      "por": "",
      "etiqueta": "",
      "agotado": false
