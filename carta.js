@@ -1,6 +1,6 @@
 /* Carta de La tentación del Sabor. La edita el panel (admin.html): conviene cambiarla desde ahí. */
 window.TENTACION = {
- "version": "mxifp8wi",
+ "version": "mxmj9hsr",
  "categorias": [
   {
    "id": "hamburguesas",
@@ -56,7 +56,7 @@ window.TENTACION = {
      "nombre": "Pizza completa",
      "desc": "Jamón y morrón.",
      "foto": "img/menu/pizza-completa.webp",
-     "precio": 13000,
+     "precio": 14000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -83,7 +83,7 @@ window.TENTACION = {
      "nombre": "Pizza napolitana",
      "desc": "Tomate, ajo y perejil.",
      "foto": "img/menu/pizza-napolitana.webp",
-     "precio": 12500,
+     "precio": 13000,
      "por": "",
      "etiqueta": "",
      "agotado": false
@@ -110,7 +110,7 @@ window.TENTACION = {
      "nombre": "Pizza fugazzeta",
      "desc": "Rellena de queso y cebolla arriba.",
      "foto": "img/menu/pizza-fugazzeta.webp",
-     "precio": 13500,
+     "precio": 14000,
      "por": "",
      "etiqueta": "",
      "agotado": false
