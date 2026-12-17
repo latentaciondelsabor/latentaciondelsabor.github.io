@@ -1,6 +1,6 @@
 /* Carta de La tentación del Sabor. La edita el panel (admin.html): conviene cambiarla desde ahí. */
 window.TENTACION = {
- "version": "mxqxbwg2",
+ "version": "mxqxgu86",
  "categorias": [
   {
    "id": "hamburguesas",
@@ -19,7 +19,7 @@ window.TENTACION = {
     },
     {
      "nombre": "Hamburguesa doble",
-     "desc": "Tomate, lechuga, huevo, queso y jamón.",
+     "desc": "Doble paty, huevo, queso y jamón, cheddar.",
      "foto": "img/menu/hamburguesa-doble.webp",
      "precio": 9000,
      "por": "",
@@ -42,6 +42,15 @@ window.TENTACION = {
      "precio": 10000,
      "por": "",
      "etiqueta": "secreto",
+     "agotado": false
+    },
+    {
+     "nombre": "Super burguer ",
+     "desc": "Doble paty, lechuga, tomate, huevo, jamón, cheddar, mostaza, mayonesa, ketchup, queso",
+     "foto": "img/menu/super-burguer-mxqxctub.webp",
+     "precio": 11000,
+     "por": "",
+     "etiqueta": "de la casa",
      "agotado": false
     }
    ]
