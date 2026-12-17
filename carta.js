@@ -1,6 +1,6 @@
 /* Carta de La tentación del Sabor. La edita el panel (admin.html): conviene cambiarla desde ahí. */
 window.TENTACION = {
- "version": "mxqwtmvz",
+ "version": "mxqww9gc",
  "categorias": [
   {
    "id": "hamburguesas",
@@ -21,7 +21,7 @@ window.TENTACION = {
      "nombre": "Hamburguesa doble",
      "desc": "Tomate, lechuga, huevo, queso y jamón.",
      "foto": "img/menu/hamburguesa-doble.webp",
-     "precio": 9500,
+     "precio": 10000,
      "por": "",
      "etiqueta": "",
      "agotado": false
